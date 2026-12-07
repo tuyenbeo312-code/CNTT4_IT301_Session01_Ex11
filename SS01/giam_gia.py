@@ -3,24 +3,26 @@
 
 def discounted_price(price, percent):
     """Trả về giá sau khi giảm percent%: làm tròn xuống đến nghìn đồng, không thấp hơn 1.000đ (xem đề, mục 2.1)."""
-    # kiểm tra phần trăm giảm có hợp lệ không
+    # kiểm tra phần trăm giảm có hợp lệ hay không
     if percent < 1 or percent > 90:
         raise ValueError("Phần trăm giảm phải từ 1 đến 90.")
+    # Tính giá sau giảm bằng phép chia nguyên để tránh sai số số thực
     raw_price = price * (100 - percent) // 100
+    # Làm tròn xuống đến bội số gần nhất của 1.000đ
     rounded_price = (raw_price // 1000) * 1000
     return max(1000, rounded_price)
 
 
 def apply_discount_in_place(prices, percent):
     """Giảm giá ngay trên list prices, không tạo list mới, không trả về gì (xem đề, mục 2.2)."""
-    # Duyệt qua n phần tử và ghi đè trực tiếp lên list gốc: O(n) thời gian, O(1) bộ nhớ phụ
+    # duyệt để sửa trực tiếp từng phần tử trong list prices
     for i in range(len(prices)):
         prices[i] = discounted_price(prices[i],percent)
 
 
 def discounted_copy(prices, percent):
     """Trả về list mới chứa giá sau giảm; list prices giữ nguyên (xem đề, mục 2.3)."""
-    # Tạo list mới chứa n phần tử mới, giữ nguyên list gốc: O(n) thời gian, O(n) bộ nhớ phụ
+    # tạo list mới để lưu kết quả xem trước, giữ nguyên list prices ban đầu
     result = []
     for price in prices:
         result.append(discounted_price(price, percent))
@@ -29,9 +31,10 @@ def discounted_copy(prices, percent):
 
 def total_after_discount(prices, percent):
     """Trả về tổng tiền nếu mua mỗi sản phẩm một cái sau khi giảm, không tạo list nào (xem đề, mục 2.4)."""
-    # Cộng dồn vào một biến nguyên duy nhất, không tạo list mới: O(n) thời gian, O(1) bộ nhớ phụ
+    # biến int lưu tổng tiền sau giảm
     total_amount = 0
     for price in prices:
+        # Cộng giá sau giảm của từng sản phẩm vào biến tổng
         total_amount += discounted_price(price, percent)
     return total_amount
 
